@@ -49,18 +49,6 @@ public class UsersService : IUsersService
         }
 
         var userId = Guid.NewGuid();
-        while (true)
-        {
-            try
-            {
-                users.GetUserById(userId);
-                userId = Guid.NewGuid();
-            }
-            catch (UserNotFoundException)
-            {
-                break;
-            }
-        }
 
         var user = new User()
         {
