@@ -29,5 +29,15 @@ public class LoggerTests
                     0,
                     0)),
             Is.EqualTo("квадрат"));
+        Assert.That(
+            Logger.LogGeometry(new MockGeometry()),
+            Is.EqualTo("неизвестная geometry"));
+    }
+
+    private class MockGeometry : IGeometry
+    {
+        public int VertexCount => 0;
+
+        public double CalculateArea() => 0;
     }
 }
