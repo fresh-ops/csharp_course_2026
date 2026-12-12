@@ -37,10 +37,12 @@ public class UsersService : IUsersService
         {
             throw new ArgumentException("Login cannot be null or empty.");
         }
+
         if (string.IsNullOrEmpty(createUserDto.Password))
         {
             throw new ArgumentException("Password cannot be null or empty.");
         }
+
         if (createUserDto.Phone == null)
         {
             throw new ArgumentException("Phone cannot be null.");
@@ -59,7 +61,7 @@ public class UsersService : IUsersService
                 break;
             }
         }
-        
+
         var user = new User()
         {
             Id = userId,
