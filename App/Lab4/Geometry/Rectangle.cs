@@ -28,7 +28,8 @@ public class Rectangle : IGeometry
         if (width < 0)
         {
             throw new ArgumentOutOfRangeException("width", "Rectangle width must be non-negative");
-        }   
+        }
+
         if (height < 0)
         {
             throw new ArgumentOutOfRangeException("height", "Rectangle height must be non-negative");

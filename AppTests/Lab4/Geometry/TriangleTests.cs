@@ -76,11 +76,10 @@ public class TriangleTests
         ];
     }
 
-
     [TestCaseSource(nameof(AreaTestCases))]
     public void CalculateArea_DoesNotDependOnVertexOrder(I2DVertex a, I2DVertex b, I2DVertex c, double expected)
     {
-        Triangle[] triangles = 
+        Triangle[] triangles =
         [
             new Triangle(a, b, c),
             new Triangle(a, c, b),
