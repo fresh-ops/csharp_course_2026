@@ -1,5 +1,3 @@
-using System;
-
 namespace App.Lab4.Users;
 
 public interface IPasswordHasher
