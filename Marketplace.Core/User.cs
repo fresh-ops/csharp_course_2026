@@ -54,13 +54,62 @@ public class User
 
     public string GetUserFullName() => $"{Name} {Surname}";
 
+    public virtual User Clone()
+        => MemberwiseClone() as User;
+
+    override public bool Equals(object obj)
+    {
+        if (obj is not User otherUser)
+        {
+            return false;
+        }
+
+        if (PasswordHash == null && otherUser.PasswordHash != null)
+        {
+            return false;
+        }
+
+        if (PasswordHash != null)
+        {
+            if (PasswordHash.Length != otherUser.PasswordHash.Length)
+            {
+                return false;
+            }
+            for (var i = 0; i < PasswordHash.Length; i++)
+            {
+                if (PasswordHash[i] != otherUser.PasswordHash[i])
+                {
+                    return false;
+                }
+            }
+        }
+
+        return Id == otherUser.Id
+            && Login == otherUser.Login
+            && RegisterDate == otherUser.RegisterDate
+            && Name == otherUser.Name
+            && Surname == otherUser.Surname
+            && Inn == otherUser.Inn
+            && Phone == otherUser.Phone;
+    }
+
+    override public int GetHashCode() => HashCode.Combine(
+            Id,
+            Login,
+            RegisterDate,
+            PasswordHash,
+            Name,
+            Surname,
+            Inn,
+            Phone);
+
     private static bool IsPhoneValid(string phone)
     {
         if (phone == null)
         {
             return false;
         }
-        
+
         var hasPlus = false;
 
         foreach (var character in phone)
@@ -72,7 +121,7 @@ public class User
                     return false;
                 }
                 hasPlus = true;
-            } 
+            }
             else if (!char.IsDigit(character))
             {
                 return false;
@@ -110,7 +159,7 @@ public class User
         return builder.ToString();
     }
 
-    private static bool IsDelimiter(char character) 
+    private static bool IsDelimiter(char character)
         => char.IsWhiteSpace(character)
             || character is '-' or '(' or ')';
 
