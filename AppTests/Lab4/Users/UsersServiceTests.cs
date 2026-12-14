@@ -105,6 +105,7 @@ public class UsersServiceTests
             Is.True);
     }
 
+    [Test]
     public void UpdateUser_ShouldUpdateUser_WhenUserExists()
     {
         var usersRepository = new InMemoryUsersRepository();
@@ -138,5 +139,65 @@ public class UsersServiceTests
         Assert.That(updatedUser.Surname, Is.EqualTo(updateUserDto.Surname));
         Assert.That(updatedUser.Inn, Is.EqualTo(updateUserDto.Inn));
         Assert.That(updatedUser.Phone, Is.EqualTo(updateUserDto.Phone));
+    }
+
+    [Test]
+    public void LogIn_ShouldNotAcceptOldPassword_WhenPasswordChanged()
+    {
+        var usersRepository = new InMemoryUsersRepository();
+        var passwordHasher = new SHA256PasswordHasher();
+        var usersService = new UsersService(usersRepository, passwordHasher);
+
+        var createUserDto = new CreateUserDto()
+        {
+            Login = "testuser",
+            Password = "password",
+            Name = "Test",
+            Surname = "User",
+            Inn = "1234567890",
+            Phone = "1234567890",
+        };
+
+        var userId = usersService.CreateUser(createUserDto);
+        var newPassword = "newpassword";
+        usersService.ChangePassword(userId, createUserDto.Password, newPassword);
+
+
+        Assert.That(
+            () => usersService.LogIn(createUserDto.Login, createUserDto.Password),
+            Throws.Exception.TypeOf<InvalidPasswordException>());
+        Assert.That(
+            () => usersService.LogIn(createUserDto.Login, newPassword),
+            Throws.Nothing);
+    }
+
+    [Test]
+    public void UserLifecycle_ShouldNotFail()
+    {
+        var usersRepository = new InMemoryUsersRepository();
+        var passwordHasher = new SHA256PasswordHasher();
+        var usersService = new UsersService(usersRepository, passwordHasher);
+
+        var createUserDto = new CreateUserDto()
+        {
+            Login = "testuser",
+            Password = "password",
+            Name = "Test",
+            Surname = "User",
+            Inn = "1234567890",
+            Phone = "1234567890",
+        };
+        var userId = usersService.CreateUser(createUserDto);
+
+        var updateUserDto = new UpdateUserDto()
+        {
+            Name = "UpdatedName",
+            Surname = "UpdatedSurname",
+            Inn = "0987654321",
+            Phone = "0987654321",
+        };
+        usersService.UpdateUser(userId, updateUserDto);
+
+        usersService.DeleteUser(userId);
     }
 }
