@@ -1,4 +1,4 @@
-namespace App.Lab5;
+namespace Experiments;
 
 public static class RandomExtensions
 {
