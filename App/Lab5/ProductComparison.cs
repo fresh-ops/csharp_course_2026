@@ -9,10 +9,10 @@ public class ProductComparison
         var benchmark = new Benchmark();
         var tasks = new ITask[]
         {
-            new ProductClassTask(entitiesCount),
-            new ProductStructTask(entitiesCount),
-            new ProductRecordTask(entitiesCount),
-            new ProductRecordStructTask(entitiesCount),
+            new ProductClassDiscountTask(entitiesCount),
+            new ProductStructDiscountTask(entitiesCount),
+            new ProductRecordDiscountTask(entitiesCount),
+            new ProductRecordStructDiscountTask(entitiesCount),
         };
 
         foreach (var task in tasks)
