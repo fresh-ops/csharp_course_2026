@@ -25,6 +25,39 @@ public class Benchmark : IBenchmark
         var elapsed = stopwatch.Elapsed.TotalMilliseconds;
         return elapsed / repetitionCount;
     }
+
+    public BenchmarkResult MeasureDurationInMsWithCollection(ITask task, int repetitionCount)
+    {
+        GC.Collect();                   // Эти две строчки нужны, чтобы уменьшить вероятность того,
+        GC.WaitForPendingFinalizers();  // что Garbadge Collector вызовется в середине измерений
+                                        // и как-то повлияет на них.
+
+        var stopwatch = new Stopwatch();
+        var collectionsBeforeRun = GC.CollectionCount(0);
+        stopwatch.Start();
+        for (var i = 0; i < repetitionCount; i++)
+        {
+            task.Run();
+        }
+        stopwatch.Stop();
+        var collectionsAfterRun = GC.CollectionCount(0);
+
+        return new BenchmarkResult
+        {
+            RepetitionCount = repetitionCount,
+            TotalDuration = stopwatch.Elapsed.TotalMilliseconds,
+            CollectionCount = collectionsAfterRun - collectionsBeforeRun,
+        };
+    }
+
+    public class BenchmarkResult
+    {
+        public required int RepetitionCount { get; init; }
+        public required double TotalDuration { get; init; }
+        public required int CollectionCount { get; init; }
+
+        public double MeanDuration => TotalDuration / RepetitionCount;
+    }
 }
 
 [TestFixture]
