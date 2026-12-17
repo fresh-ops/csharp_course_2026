@@ -30,9 +30,39 @@ public class Benchmark : IBenchmark
 [TestFixture]
 public class RealBenchmarkUsageSample
 {
+    private const int StringLength = 10_000;
+
     [Test]
     public void StringConstructorFasterThanStringBuilder()
     {
-        throw new NotImplementedException();
+        var benchmark = new Benchmark();
+
+        var stringConstructorDuration = benchmark.MeasureDurationInMs(new StringConstructorTask(), 2);
+        var stringBuilderDuration = benchmark.MeasureDurationInMs(new StringBuilderTask(), 2);
+
+        Assert.Less(stringConstructorDuration, stringBuilderDuration);
+    }
+
+    private class StringConstructorTask : ITask
+    {
+        public void Run()
+        {
+            new string('a', StringLength);
+        }
+    }
+
+    private class StringBuilderTask : ITask
+    {
+        public void Run()
+        {
+            var builder = new StringBuilder();
+
+            for (var i = 0; i < StringLength; i++)
+            {
+                builder.Append('a');
+            }
+
+            builder.ToString();
+        }
     }
 }
