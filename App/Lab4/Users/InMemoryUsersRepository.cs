@@ -4,8 +4,8 @@ namespace App.Lab4.Users;
 
 public class InMemoryUsersRepository : IUsersRepository
 {
-    private Dictionary<Guid, User> usersById = [];
-    private Dictionary<string, User> usersByLogin = [];
+    private readonly Dictionary<Guid, User> usersById = [];
+    private readonly Dictionary<string, User> usersByLogin = [];
 
     public void Delete(User user)
     {
@@ -52,7 +52,7 @@ public class InMemoryUsersRepository : IUsersRepository
         {
             throw new UserAlreadyExistsException(user.Login);
         }
-    
+
         var clone = user.Clone();
         usersById[user.Id] = clone;
         usersByLogin[user.Login] = clone;
@@ -68,7 +68,7 @@ public class InMemoryUsersRepository : IUsersRepository
         {
             throw new UserNotFoundException(user.Login);
         }
-    
+
         var clone = user.Clone();
         usersById[user.Id] = clone;
         usersByLogin[user.Login] = clone;

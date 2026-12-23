@@ -1,6 +1,7 @@
 namespace Marketplace.CoreTests;
 
 using System.Text;
+
 using Marketplace.Core;
 
 public class UserCreatorTests

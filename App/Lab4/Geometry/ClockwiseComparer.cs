@@ -2,7 +2,7 @@ namespace App.Lab4.Geometry;
 
 public class ClockwiseComparer : IComparer<I2DVertex>
 {
-    private I2DVertex center;
+    private readonly I2DVertex center;
 
     public ClockwiseComparer(I2DVertex center)
     {

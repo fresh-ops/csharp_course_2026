@@ -41,7 +41,7 @@ public class RectangleTests
         var height = 20.0;
         var expected = width * height;
 
-        Rectangle[] rectangles = 
+        Rectangle[] rectangles =
         [
             new Rectangle(new Simple2DVertex(0, 0), 0, width, height),
             new Rectangle(new Simple2DVertex(0, 0), 100, width, height),

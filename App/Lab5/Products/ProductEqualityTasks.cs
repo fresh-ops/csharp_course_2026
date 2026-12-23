@@ -2,8 +2,8 @@ namespace Experiments.Products;
 
 public class ProductClassEqualityTask : ITask
 {
-    private ProductClass[] products;
-    private HashSet<ProductClass> productsSet;
+    private readonly ProductClass[] products;
+    private readonly HashSet<ProductClass> productsSet;
 
     public ProductClassEqualityTask(int entitiesCount)
     {
@@ -38,8 +38,8 @@ public class ProductClassEqualityTask : ITask
 
 public class ProductStructEqualityTask : ITask
 {
-    private ProductStruct[] products;
-    private HashSet<ProductStruct> productsSet;
+    private readonly ProductStruct[] products;
+    private readonly HashSet<ProductStruct> productsSet;
 
     public ProductStructEqualityTask(int entitiesCount)
     {
@@ -74,8 +74,8 @@ public class ProductStructEqualityTask : ITask
 
 public class ProductRecordEqualityTask : ITask
 {
-    private ProductRecord[] products;
-    private HashSet<ProductRecord> productsSet;
+    private readonly ProductRecord[] products;
+    private readonly HashSet<ProductRecord> productsSet;
 
     public ProductRecordEqualityTask(int entitiesCount)
     {
@@ -110,8 +110,8 @@ public class ProductRecordEqualityTask : ITask
 
 public class ProductRecordStructEqualityTask : ITask
 {
-    private ProductRecordStruct[] products;
-    private HashSet<ProductRecordStruct> productsSet;
+    private readonly ProductRecordStruct[] products;
+    private readonly HashSet<ProductRecordStruct> productsSet;
 
     public ProductRecordStructEqualityTask(int entitiesCount)
     {

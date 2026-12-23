@@ -3,7 +3,7 @@ namespace Experiments.Products;
 public class ProductClassTask : ITask
 {
     private const decimal Discount = 0.2m;
-    private ProductClass[] products;
+    private readonly ProductClass[] products;
 
     public ProductClassTask(int entitiesCount)
     {
@@ -36,7 +36,7 @@ public class ProductClassTask : ITask
 public class ProductStructTask : ITask
 {
     private const decimal Discount = 0.2m;
-    private ProductStruct[] products;
+    private readonly ProductStruct[] products;
 
     public ProductStructTask(int entitiesCount)
     {
@@ -71,7 +71,7 @@ public class ProductStructTask : ITask
 public class ProductRecordTask : ITask
 {
     private const decimal Discount = 0.2m;
-    private ProductRecord[] products;
+    private readonly ProductRecord[] products;
 
     public ProductRecordTask(int entitiesCount)
     {
@@ -105,7 +105,7 @@ public class ProductRecordTask : ITask
 public class ProductRecordStructTask : ITask
 {
     private const decimal Discount = 0.2m;
-    private ProductRecordStruct[] products;
+    private readonly ProductRecordStruct[] products;
 
     public ProductRecordStructTask(int entitiesCount)
     {

@@ -4,4 +4,3 @@ public interface IRateable
 {
     double Rating { get; }
 }
-

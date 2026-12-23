@@ -2,9 +2,9 @@ namespace App.Lab6;
 
 public class DisplacementCache<T>
 {
-    private Dictionary<string, T> items = new();
-    private Dictionary<string, DateTime> expireTime = new();
-    private LinkedList<string> lastSeenQueue = new();
+    private readonly Dictionary<string, T> items = new();
+    private readonly Dictionary<string, DateTime> expireTime = new();
+    private readonly LinkedList<string> lastSeenQueue = new();
     private int capacity;
 
     public DisplacementCache(ITimeService timeService, int capacity)

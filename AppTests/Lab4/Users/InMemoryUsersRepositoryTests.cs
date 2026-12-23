@@ -1,4 +1,5 @@
 using App.Lab4.Users;
+
 using Marketplace.Core;
 
 namespace AppTests.Lab4.Users;

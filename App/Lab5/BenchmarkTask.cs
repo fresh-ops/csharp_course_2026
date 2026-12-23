@@ -1,6 +1,7 @@
-using NUnit.Framework;
 using System.Diagnostics;
 using System.Text;
+
+using NUnit.Framework;
 
 namespace Experiments;
 

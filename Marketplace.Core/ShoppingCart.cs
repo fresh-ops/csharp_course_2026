@@ -2,7 +2,7 @@ namespace Marketplace.Core;
 
 public class ShoppingCart
 {
-    private List<Product> _products = [];
+    private readonly List<Product> _products = [];
     private decimal _discount = 0m;
 
     public Product this[int index]

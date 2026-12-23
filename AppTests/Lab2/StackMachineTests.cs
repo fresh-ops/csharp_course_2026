@@ -9,14 +9,14 @@ public class StackMachineTests
     public void StringsConcated_When_CommandIsPush(string[] codeLines, string expected)
     {
         var actual = StackMachine.CalculateString(codeLines);
-        Assert.AreEqual(actual, expected);
+        Assert.That(expected, Is.EqualTo(actual));
     }
 
     [TestCase(new[] { "push Hello", "pop 2", "push p" }, "Help")]
     public void CharactersRemoved_When_CommandIsPop(string[] codeLines, string expected)
     {
         var actual = StackMachine.CalculateString(codeLines);
-        Assert.AreEqual(actual, expected);
+        Assert.That(expected, Is.EqualTo(actual));
     }
 
     [TestCase(new object[] { new string[0] })]

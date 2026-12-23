@@ -15,7 +15,7 @@ public class ShoppingCartTest
             new Product(Guid.NewGuid(), "Item 3", 810m, ProductCategory.None),
             new Product(Guid.NewGuid(), "Item 4", 470m, ProductCategory.None),
         };
-    
+
         var totalPrice = 0m;
         foreach (var product in products)
         {
@@ -43,7 +43,7 @@ public class ShoppingCartTest
             new Product( Guid.NewGuid(), "Item 3", 810m, ProductCategory.None),
             new Product( Guid.NewGuid(), "Item 4", 470m, ProductCategory.None),
         };
-    
+
         foreach (var product in products)
         {
             cart.AddProduct(product);
@@ -65,7 +65,7 @@ public class ShoppingCartTest
             new Product( Guid.NewGuid(), "Item 3", 810m, ProductCategory.None),
             new Product( Guid.NewGuid(), "Item 4", 470m, ProductCategory.None),
         };
-    
+
         foreach (var product in products)
         {
             cart.AddProduct(product);

@@ -2,7 +2,7 @@ namespace App.Lab6;
 
 public class InMemoryStorage<T> where T : IEntity
 {
-    private Dictionary<Guid, T> items = new();
+    private readonly Dictionary<Guid, T> items = new();
 
     public void Add(T entity)
     {

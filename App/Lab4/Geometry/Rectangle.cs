@@ -4,10 +4,10 @@ public class Rectangle : IGeometry
 {
     private const int RectangleVertexCount = 4;
 
-    private I2DVertex baseVertex;
-    private double rotationAngle;
-    private double width;
-    private double height;
+    private readonly I2DVertex baseVertex;
+    private readonly double rotationAngle;
+    private readonly double width;
+    private readonly double height;
 
     public Rectangle(I2DVertex baseVertex, double rotationAngle, double width, double height)
     {

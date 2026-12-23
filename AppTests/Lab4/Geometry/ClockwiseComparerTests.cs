@@ -19,7 +19,7 @@ public class ClockwiseComparerTests
 
         var x = new Simple2DVertex(x1, y1);
         var y = new Simple2DVertex(x2, y2);
-    
+
         Assert.That(comparer.Compare(x, y), Is.Negative);
     }
 
@@ -36,7 +36,7 @@ public class ClockwiseComparerTests
 
         var x = new Simple2DVertex(x1, y1);
         var y = new Simple2DVertex(x2, y2);
-    
+
         Assert.That(comparer.Compare(x, y), Is.Zero);
     }
 
@@ -48,7 +48,7 @@ public class ClockwiseComparerTests
 
         var x = new Simple2DVertex(0, 1);
         var y = new Simple2DVertex(2, 2);
-    
+
         Assert.That(comparer.Compare(x, y), Is.Negative);
         Assert.That(comparer.Compare(y, x), Is.Positive);
     }

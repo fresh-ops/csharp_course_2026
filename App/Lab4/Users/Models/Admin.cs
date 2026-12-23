@@ -7,7 +7,7 @@ public class Admin : User
     private List<Employee> employees;
     public List<Employee> Employees
     {
-        get => employees; 
+        get => employees;
         init => employees = value;
     }
 
@@ -18,7 +18,7 @@ public class Admin : User
         {
             clone.employees = [.. Employees];
         }
-    
+
         return clone;
     }
 }

@@ -11,27 +11,27 @@ public class Program
 
         cart.AddProduct(
             new Product(
-                Guid.NewGuid(), 
-                "Electric Oven", 
-                2500m, 
+                Guid.NewGuid(),
+                "Electric Oven",
+                2500m,
                 ProductCategory.Electronics | ProductCategory.Food
             )
         );
 
         cart.AddProduct(
             new Product(
-                Guid.NewGuid(), 
-                "Chees Sandwich", 
-                200m, 
+                Guid.NewGuid(),
+                "Chees Sandwich",
+                200m,
                 ProductCategory.Food
             )
         );
 
         cart.AddProduct(
             new Product(
-                Guid.NewGuid(), 
-                "White t-shirt", 
-                800m, 
+                Guid.NewGuid(),
+                "White t-shirt",
+                800m,
                 ProductCategory.Clothing
             )
         );

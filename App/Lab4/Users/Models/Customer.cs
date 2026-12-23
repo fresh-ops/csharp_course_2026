@@ -20,7 +20,7 @@ public class Customer : User
         {
             clone.orders = [.. Orders];
         }
-    
+
         return clone;
     }
 }

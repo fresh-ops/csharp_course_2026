@@ -40,7 +40,7 @@ public class SquareTests
         var sideLength = 20.0;
         var expected = sideLength * sideLength;
 
-        Square[] squares = 
+        Square[] squares =
         [
             new Square(new Simple2DVertex(0, 0), 100, sideLength),
             new Square(new Simple2DVertex(0, 0), -20, sideLength),
